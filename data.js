@@ -2,9 +2,10 @@
    사이트 내용은 이 파일만 고치면 됩니다.
 
    차시 추가: 해당 단원의 lessons 안에 한 줄을 넣습니다.
-     { title: '차시 제목', video: '유튜브 주소', pdf: 'pdf/파일이름.pdf' }
+     { title: '차시 제목', video: '유튜브 주소', pdf: 'pdf/문제지.pdf', sol: 'pdf/풀이.pdf' }
    - video: 유튜브 주소를 그대로 붙여 넣으면 단원 페이지 안에서 바로 재생됩니다.
-   - pdf:   PDF 파일을 pdf 폴더에 넣고 그 경로를 적습니다. 없으면 '' 로 둡니다.
+   - pdf:   문제지 PDF. pdf 폴더에 넣고 그 경로를 적습니다. 없으면 '' 로 둡니다.
+   - sol:   풀이 PDF. 문제지와 따로 올립니다. 없으면 빼거나 '' 로 둡니다.
 
    공지 추가: SITE.posts 맨 위에 한 줄을 넣습니다.
      { title: '제목', body: '내용', at: '2027-03-01' }
@@ -20,7 +21,9 @@ const SITE = {
 /* 단원은 2022 개정 교육과정(2028 수능 범위)의 과목·대단원을 따릅니다. */
 const UNITS = [
   /* 대수 */
-  { id: 'm1',  track: 'math', course: '대수', unit: '지수함수와 로그함수', title: '거듭제곱근과 지수법칙', lessons: [] },
+  { id: 'm1',  track: 'math', course: '대수', unit: '지수함수와 로그함수', title: '거듭제곱근과 지수법칙', lessons: [
+    { title: '세트 1 · 14칸 98문제', video: '', pdf: 'pdf/M01-set1.pdf', sol: 'pdf/M01-set1-sol.pdf' }
+  ] },
   { id: 'm2',  track: 'math', course: '대수', unit: '지수함수와 로그함수', title: '로그', lessons: [] },
   { id: 'm3',  track: 'math', course: '대수', unit: '지수함수와 로그함수', title: '지수·로그 방정식', lessons: [] },
   { id: 'm4',  track: 'math', course: '대수', unit: '삼각함수', title: '호도법과 부채꼴', lessons: [] },

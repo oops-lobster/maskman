@@ -103,13 +103,13 @@
       return;
     }
     $('lessons').innerHTML = ls.map((l, i) => {
-      const key = u.id + ':' + i, vid = ytId(l.video), pdf = safeLink(l.pdf), on = !!saved.lessons[key];
+      const key = u.id + ':' + i, vid = ytId(l.video), pdf = safeLink(l.pdf), sol = safeLink(l.sol), on = !!saved.lessons[key];
       return `<li>
         <button type="button" class="mark" data-lesson="${key}" aria-pressed="${on}" aria-label="${esc(l.title)} 완료 표시">${on ? MASK : ''}</button>
         <div>
           <h2><i>${String(i + 1).padStart(2, '0')}</i>${esc(l.title)}</h2>
           ${vid ? `<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${vid}" title="${esc(l.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` : '<p class="wait">영상 준비 중</p>'}
-          ${pdf ? `<div class="links"><a href="${esc(pdf)}" target="_blank" rel="noopener">문제지 PDF</a></div>` : ''}
+          ${pdf || sol ? `<div class="links">${pdf ? `<a href="${esc(pdf)}" target="_blank" rel="noopener">문제지 PDF</a>` : ''}${sol ? `<a href="${esc(sol)}" target="_blank" rel="noopener">풀이 PDF</a>` : ''}</div>` : ''}
         </div>
       </li>`;
     }).join('');
