@@ -21,27 +21,25 @@ const SITE = {
 const UNITS = [
   /* 대수 */
   { id: 'm1',  track: 'math', course: '대수', unit: '지수함수와 로그함수', title: '거듭제곱근과 지수법칙', lessons: [] },
-  { id: 'm2',  track: 'math', course: '대수', unit: '지수함수와 로그함수', title: '로그 계산', lessons: [
-    { title: '로그 계산 문제지 1', video: '', pdf: 'pdf/M02.pdf' }
-  ] },
+  { id: 'm2',  track: 'math', course: '대수', unit: '지수함수와 로그함수', title: '로그', lessons: [] },
   { id: 'm3',  track: 'math', course: '대수', unit: '지수함수와 로그함수', title: '지수·로그 방정식', lessons: [] },
   { id: 'm4',  track: 'math', course: '대수', unit: '삼각함수', title: '호도법과 부채꼴', lessons: [] },
-  { id: 'm5',  track: 'math', course: '대수', unit: '삼각함수', title: '삼각함수 값 계산', lessons: [] },
+  { id: 'm5',  track: 'math', course: '대수', unit: '삼각함수', title: '삼각함수의 값', lessons: [] },
   { id: 'm6',  track: 'math', course: '대수', unit: '삼각함수', title: '사인법칙과 코사인법칙', lessons: [] },
   { id: 'm7',  track: 'math', course: '대수', unit: '수열', title: '등차수열', lessons: [] },
   { id: 'm8',  track: 'math', course: '대수', unit: '수열', title: '등비수열', lessons: [] },
-  { id: 'm9',  track: 'math', course: '대수', unit: '수열', title: 'Σ 계산', lessons: [] },
+  { id: 'm9',  track: 'math', course: '대수', unit: '수열', title: '합의 기호 Σ', lessons: [] },
   /* 미적분Ⅰ */
-  { id: 'm10', track: 'math', course: '미적분Ⅰ', unit: '함수의 극한과 연속', title: '극한값 계산', lessons: [] },
+  { id: 'm10', track: 'math', course: '미적분Ⅰ', unit: '함수의 극한과 연속', title: '함수의 극한', lessons: [] },
   { id: 'm11', track: 'math', course: '미적분Ⅰ', unit: '미분', title: '다항함수 미분', lessons: [] },
   { id: 'm12', track: 'math', course: '미적분Ⅰ', unit: '미분', title: '접선의 방정식', lessons: [] },
   { id: 'm13', track: 'math', course: '미적분Ⅰ', unit: '미분', title: '극대와 극소', lessons: [] },
   { id: 'm14', track: 'math', course: '미적분Ⅰ', unit: '적분', title: '부정적분과 정적분', lessons: [] },
   { id: 'm15', track: 'math', course: '미적분Ⅰ', unit: '적분', title: '넓이와 속도·거리', lessons: [] },
   /* 확률과 통계 */
-  { id: 'm16', track: 'math', course: '확률과 통계', unit: '경우의 수', title: '순열과 조합 계산', lessons: [] },
+  { id: 'm16', track: 'math', course: '확률과 통계', unit: '경우의 수', title: '순열과 조합', lessons: [] },
   { id: 'm17', track: 'math', course: '확률과 통계', unit: '경우의 수', title: '이항정리', lessons: [] },
-  { id: 'm18', track: 'math', course: '확률과 통계', unit: '확률', title: '확률 계산', lessons: [] },
+  { id: 'm18', track: 'math', course: '확률과 통계', unit: '확률', title: '확률', lessons: [] },
   { id: 'm19', track: 'math', course: '확률과 통계', unit: '통계', title: '기댓값과 표준편차', lessons: [] },
   { id: 'm20', track: 'math', course: '확률과 통계', unit: '통계', title: '이항분포와 정규분포', lessons: [] },
   { id: 'm21', track: 'math', course: '확률과 통계', unit: '통계', title: '표본평균과 추정', lessons: [] },
