@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>복면맨 조까 커리큘럼</title>
+<meta name="description" content="수능 왜 돈주고 공부하니? 복면맨의 무료 인강. 수학과 통합과학, 수능 범위만. 2027년 3월에 연다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="#top" aria-label="복면맨 처음으로">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 2C10.6 2 5 8.6 5 18v9c0 6.6 6.7 11 15 11s15-4.4 15-11v-9C35 8.6 29.4 2 20 2z" fill="var(--ink)"/>
+        <rect x="9" y="14" width="22" height="9" rx="4.5" fill="var(--paper)"/>
+        <circle cx="15.5" cy="18.5" r="2" fill="var(--ink)"/>
+        <circle cx="24.5" cy="18.5" r="2" fill="var(--ink)"/>
+      </svg>
+      <b>복면맨</b>
+    </a>
+    <nav aria-label="바로가기">
+      <a href="#curriculum">커리큘럼</a>
+      <a href="#board">게시판</a>
+      <a href="#rules">원칙</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <p class="dday"><span class="tag" id="dday">D-00</span><span>무료 인강판, 2027년 3월에 연다</span></p>
+        <h1><span class="strike">원론</span>은 버렸다.<br><em>계산</em>만 돌린다.</h1>
+        <p class="hook">수능 왜 돈주고 공부하니?</p>
+        <p class="lede">허례허식 조까.<br>오로지 난 실리만 챙긴다.</p>
+        <ul class="facts">
+          <li><strong>0원</strong><span>강의, 문제지 전부</span></li>
+          <li><strong id="unit-count">28단원</strong><span>수능 범위만</span></li>
+        </ul>
+      </div>
+
+      <figure class="sheet" aria-label="문제지 예시">
+        <div class="sheet-head">
+          <b><i>M02</i>로그 계산</b>
+          <span>시간 ___분 · 점수 ___</span>
+        </div>
+        <ol>
+          <li><b>1.</b><span>log<sub>2</sub> 8</span></li>
+          <li><b>2.</b><span>log<sub>3</sub> 81</span></li>
+          <li><b>3.</b><span>log<sub>5</sub> 125</span></li>
+          <li><b>4.</b><span>log<sub>10</sub> 1000</span></li>
+          <li><b>5.</b><span>log<sub>6</sub> 4 + log<sub>6</sub> 9</span></li>
+          <li><b>6.</b><span>log<sub>2</sub> 48 − log<sub>2</sub> 3</span></li>
+        </ol>
+        <figcaption>문제지 예시. 단원마다 이런 PDF가 강의와 같이 올라온다.</figcaption>
+      </figure>
+    </div>
+
+    <section class="block" id="curriculum">
+      <div class="block-head">
+        <h2>커리큘럼</h2>
+        <p class="note" id="progress-note"></p>
+      </div>
+      <p class="note">수능 범위 단원만 있다. 단원을 누르면 그 단원의 강의와 문제지로 들어간다. 강의는 2027년 3월부터 순서대로 올린다. 끝낸 단원은 왼쪽 동그라미를 눌러 복면을 씌운다.</p>
+      <div id="tracks"></div>
+    </section>
+
+    <section class="block" id="board">
+      <div class="block-head"><h2>게시판</h2></div>
+      <p class="note">새 강의, 문제지, 일정은 여기에 올린다.</p>
+      <ul class="posts" id="posts"></ul>
+    </section>
+
+    <section class="block" id="rules">
+      <div class="block-head"><h2>이 판의 원칙</h2></div>
+      <ol class="rules">
+        <li><b>증명 안 한다</b><p>공식이 왜 성립하는지는 안 다룬다. 손이 먼저 쓰게 만드는 데만 시간을 쓴다.</p></li>
+        <li><b>끝까지 무료</b><p>강의도 문제지도 돈 안 받는다. 가입도 없다.</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <span>복면맨 · 조까 커리큘럼</span>
+    <span class="dm"><button type="button" id="dm" hidden>많은 인강 강사 선생님들의 디엠 부탁드립니다.</button> <span id="insta" hidden></span></span>
+    <span id="channel">채널 주소는 오픈 때 공개한다</span>
+  </footer>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
