@@ -32,20 +32,29 @@
   }
 
   /* ───────── 목록 페이지 ───────── */
+  const TRACKS = { math: '수학', sci: '통합과학' };
   function renderTracks() {
-    const names = { math: '수학 · 대수, 미적분Ⅰ, 확률과 통계', sci: '통합과학 · 통합과학1, 통합과학2' };
-    $('tracks').innerHTML = Object.keys(names).map(t => {
-      const us = UNITS.filter(u => u.track === t), done = us.filter(u => saved.done[u.id]).length;
-      return `<div class="track"><h3>${names[t]} <small>${done} / ${us.length} 완료</small></h3><ul class="units">` + us.map(u => {
-        const n = (u.lessons || []).length, href = 'unit.html?u=' + encodeURIComponent(u.id);
-        return `<li>
+    const tab = TRACKS[saved.tab] ? saved.tab : 'math';
+    $('track-tabs').innerHTML = Object.keys(TRACKS).map(t => {
+      const us = UNITS.filter(u => u.track === t);
+      return `<button type="button" role="tab" data-tab="${t}" aria-selected="${t === tab}">${TRACKS[t]}<small>${us.length}단원</small></button>`;
+    }).join('');
+    const us = UNITS.filter(u => u.track === tab);
+    const courses = [...new Set(us.map(u => u.course))];
+    $('tracks').innerHTML = courses.map(c => {
+      const cu = us.filter(u => u.course === c), done = cu.filter(u => saved.done[u.id]).length;
+      const groups = [...new Set(cu.map(u => u.unit))];
+      return `<section class="course"><h3>${esc(c)} <small>${done} / ${cu.length} 완료</small></h3>` + groups.map(g =>
+        `<h4>${esc(g)}</h4><ul class="units">` + cu.filter(u => u.unit === g).map(u => {
+          const n = (u.lessons || []).length, href = 'unit.html?u=' + encodeURIComponent(u.id);
+          return `<li>
           <button type="button" class="mark" data-done="${u.id}" aria-pressed="${!!saved.done[u.id]}" aria-label="${esc(u.title)} 완료 표시">${saved.done[u.id] ? MASK : ''}</button>
           <span class="no">${label(u)}</span>
-          <span class="name"><a href="${href}"><b>${esc(u.title)}</b><span>${esc(u.course)} · ${esc(u.unit)}</span></a></span>
+          <span class="name"><a href="${href}"><b>${esc(u.title)}</b></a></span>
           <span class="count${n ? ' has' : ''}">${n ? '차시 ' + n + '개' : '준비 중'}</span>
           <a class="enter" href="${href}" aria-label="${esc(u.title)} 단원으로 들어가기">들어가기</a>
         </li>`;
-      }).join('') + '</ul></div>';
+        }).join('') + '</ul>').join('') + '</section>';
     }).join('');
     const up = UNITS.filter(u => (u.lessons || []).length).length;
     $('progress-note').textContent = `공개된 단원 ${up} / ${UNITS.length}`;
@@ -77,6 +86,11 @@
       const id = d.dataset.done;
       if (saved.done[id]) delete saved.done[id]; else saved.done[id] = true;
       persist(); renderTracks();
+    });
+    $('track-tabs').addEventListener('click', e => {
+      const b = e.target.closest('[data-tab]');
+      if (!b || b.dataset.tab === saved.tab) return;
+      saved.tab = b.dataset.tab; persist(); renderTracks();
     });
     renderTracks(); renderPosts();
   }
